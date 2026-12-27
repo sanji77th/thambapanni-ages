@@ -1,0 +1,29 @@
+# Push a tag such as v0.1.1 and this builds the Windows game and attaches it to a release.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+        working-directory: app
+      - run: npm run check
+        working-directory: app
+      - run: npm run pack:win
+        working-directory: app
+      - name: Zip and release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $d = Get-ChildItem dist -Directory | Select-Object -First 1
+          Rename-Item $d.FullName Thambapanni-Ages-Windows
+          Compress-Archive dist/Thambapanni-Ages-Windows Thambapanni-Ages-Windows.zip
+          gh release create $env:GITHUB_REF_NAME Thambapanni-Ages-Windows.zip --title "Thambapanni Ages $env:GITHUB_REF_NAME" --generate-notes

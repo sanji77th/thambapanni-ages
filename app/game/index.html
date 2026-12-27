@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<title>Thambapanni Ages</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="ක්‍රීඩා බිම"></canvas><canvas id="ov"></canvas>
+<div id="fade"></div>
+<div id="load"><h1>තම්බපණ්ණි<small>Thambapanni Ages</small></h1><p id="loadT">පූරණය වෙමින්...</p><div class="pb"><i id="loadB"></i></div></div>
+<main id="menu" hidden></main>
+<div id="hud" hidden>
+ <header id="top"><div id="res"></div><div id="clock"></div><div class="tb"><button id="bSpd">1x</button><button id="bPause">මෙනුව</button></div></header>
+ <section id="obj"></section>
+ <div id="toast" role="status"></div>
+ <div id="talk" hidden><img id="tkI" alt=""><div><b id="tkN"></b><p id="tkT"></p></div></div>
+ <footer id="bar"><canvas id="mini" width="220" height="220" aria-label="කුඩා සිතියම"></canvas><div id="info"></div><div id="cmd"></div></footer>
+</div>
+<div id="cineU" hidden><p id="cnT"></p><button id="cnS">මඟහරින්න</button></div>
+<dialog id="dlg"></dialog>
+<script src="lib/three.min.js"></script><script src="lib/fflate.js"></script><script src="assets/models.js"></script>
+<script src="core.js"></script><script src="actors.js"></script><script src="world.js"></script><script src="audio.js"></script><script src="sim.js"></script><script src="missions.js"></script><script src="ui.js"></script><script src="game.js"></script>
+</body>
+</html>

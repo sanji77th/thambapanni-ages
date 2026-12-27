@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff2 binary
+*.ico binary
+*.zip binary
+app/game/assets/models.js -diff linguist-generated
+app/game/lib/* linguist-vendored

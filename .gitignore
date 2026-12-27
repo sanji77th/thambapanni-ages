@@ -1,0 +1,8 @@
+node_modules/
+dist/
+Thambapanni-Windows/
+Thambapanni-Ages-Windows/
+_backup/
+*.zip
+!docs/*.zip
+__pycache__/

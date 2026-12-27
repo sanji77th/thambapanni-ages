@@ -1,0 +1,19 @@
+{
+  "name": "thambapanni-ages",
+  "productName": "Thambapanni Ages",
+  "version": "0.1.1",
+  "description": "A real-time strategy game of early Sri Lankan history",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node ../tools/check-missions.js",
+    "mission": "node ../tools/mission-1.js",
+    "pack:win": "electron-packager . \"Thambapanni Ages\" --executable-name=Thambapanni-Ages --platform=win32 --arch=x64 --electron-version=45.8.2 --icon=icon.ico --out=../dist --overwrite --no-asar --ignore=node_modules"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2"
+  },
+  "license": "MIT"
+}
